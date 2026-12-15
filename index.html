@@ -1,1369 +1,992 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Janhavi_A.exe — [RESTRICTED ACCESS] 💘</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Space Grotesk, Syne & JetBrains Mono for Y2K Desi Arcade Aesthetic -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PYAAR-OS v2026 // JANHAVI EDITION</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@600;800&display=swap');
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Space Grotesk', 'sans-serif'],
-            display: ['Syne', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: '#0b0914',
-            indigoPanel: '#151128',
-            raniPink: '#ff2a85',
-            marigold: '#ff9933',
-            cyberMint: '#00f5a0',
-            electricCyan: '#00d9f5',
-          }
-        }
-      }
-    };
-  </script>
+  :root {
+    --bg: #0b0716;
+    --panel: #150e2b;
+    --panel-border: #3a266e;
+    --pink: #ff2a85;
+    --marigold: #ff9933;
+    --mint: #00f5a0;
+    --cyan: #00d9f5;
+    --yellow: #ffe600;
+    --text: #f8f5ff;
+    --muted: #b6a6db;
+  }
 
-  <style>
-    :root {
-      --bg-obsidian: #0b0914;
-      --neon-pink: #ff2a85;
-      --neon-saffron: #ff9933;
-      --neon-mint: #00f5a0;
-    }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
 
-    body {
-      background-color: var(--bg-obsidian);
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 85% 85%, rgba(255, 153, 51, 0.20) 0%, transparent 45%),
-        linear-gradient(rgba(0, 245, 160, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 245, 160, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-      min-height: 100dvh;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-      color: #f8fafc;
-    }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255, 42, 133, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(0, 245, 160, 0.16) 0%, transparent 45%),
+      linear-gradient(rgba(58, 38, 110, 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(58, 38, 110, 0.22) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow-x: hidden;
+  }
 
-    /* Y2K Retro Hard-Offset Arcade Shadow */
-    .arcade-window {
-      box-shadow: 8px 8px 0px #ff2a85, 14px 14px 0px rgba(0, 245, 160, 0.25);
-    }
+  .os-window {
+    width: 100%;
+    max-width: 440px;
+    background: var(--panel);
+    border: 3px solid var(--pink);
+    border-radius: 20px;
+    box-shadow: 0 0 0 3px #0b0716, 8px 8px 0px var(--marigold), 0 24px 60px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.15s ease;
+  }
 
-    .arcade-btn {
-      box-shadow: 4px 4px 0px #05040a;
-      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.15s ease;
-      touch-action: manipulation;
-      user-select: none;
-      cursor: pointer;
-    }
+  .os-window.shake {
+    animation: windowShake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+  }
 
-    .arcade-btn:active {
-      box-shadow: 1px 1px 0px #05040a;
-    }
+  @keyframes windowShake {
+    10%, 90% { transform: translate3d(-4px, 0, 0) rotate(-1deg); }
+    20%, 80% { transform: translate3d(6px, 0, 0) rotate(1deg); }
+    30%, 50%, 70% { transform: translate3d(-8px, 0, 0) rotate(-1.5deg); }
+    40%, 60% { transform: translate3d(8px, 0, 0) rotate(1.5deg); }
+  }
 
-    /* Animated Sticker Stage Keyframes */
-    @keyframes stickerBounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      45% { transform: translateY(-10px) scale(1.06); }
-    }
-    .anim-bounce { animation: stickerBounce 0.85s ease-in-out infinite; }
+  .title-bar {
+    background: linear-gradient(90deg, var(--pink), #b81d65);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #0b0716;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
 
-    @keyframes stickerShake {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      20% { transform: translateX(-6px) rotate(-5deg); }
-      40% { transform: translateX(6px) rotate(5deg); }
-      60% { transform: translateX(-5px) rotate(-3deg); }
-      80% { transform: translateX(5px) rotate(3deg); }
-    }
-    .anim-shake { animation: stickerShake 0.32s ease-in-out infinite; }
+  .title-dots {
+    display: flex;
+    gap: 6px;
+  }
 
-    @keyframes stickerWobble {
-      0%, 100% { transform: rotate(-6deg) scale(1); }
-      50% { transform: rotate(6deg) scale(1.08); }
-    }
-    .anim-wobble { animation: stickerWobble 0.7s ease-in-out infinite; }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid #0b0716;
+  }
+  .dot.y { background: var(--yellow); }
+  .dot.g { background: var(--mint); }
+  .dot.c { background: var(--cyan); }
 
-    @keyframes sirenGlow {
-      0%, 100% { box-shadow: 0 0 25px rgba(255, 42, 133, 0.65), inset 0 0 20px rgba(255, 42, 133, 0.35); border-color: #ff2a85; }
-      50% { box-shadow: 0 0 25px rgba(255, 153, 51, 0.75), inset 0 0 20px rgba(255, 153, 51, 0.4); border-color: #ff9933; }
-    }
-    .siren-active { animation: sirenGlow 0.4s steps(2, end) infinite; }
+  .hud-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0e091f;
+    padding: 8px 14px;
+    border-bottom: 2px solid var(--panel-border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
+  }
 
-    /* Heartbeat ECG Line Animation */
-    @keyframes ecgPulse {
-      0% { stroke-dashoffset: 240; }
-      100% { stroke-dashoffset: 0; }
-    }
-    .ecg-path {
-      stroke-dasharray: 240;
-      animation: ecgPulse 1.6s linear infinite;
-    }
+  .bpm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 42, 133, 0.18);
+    border: 1px solid var(--pink);
+    color: #ff8ec0;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+  }
 
-    /* Floating Background Neon Stickers */
-    @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
-      15% { opacity: 0.45; }
-      85% { opacity: 0.4; }
-      100% { transform: translateY(-110vh) rotate(24deg) scale(1.15); opacity: 0; }
-    }
-    .bg-floater {
-      position: fixed;
-      bottom: -40px;
-      pointer-events: none;
-      z-index: 0;
-      animation: floatUp linear forwards;
-    }
+  .heart-pulse {
+    display: inline-block;
+    animation: beat 0.7s infinite alternate;
+  }
 
-    /* Stage Orbiting Mini Stickers */
-    @keyframes orbitFloat {
-      0%, 100% { transform: translateY(0px) rotate(-8deg); }
-      50% { transform: translateY(-8px) rotate(8deg); }
-    }
-    .mini-orbit { animation: orbitFloat 1.4s ease-in-out infinite; }
+  @keyframes beat {
+    to { transform: scale(1.3); }
+  }
 
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 60;
-    }
-  </style>
+  .content {
+    padding: 18px 18px 20px;
+    text-align: center;
+  }
+
+  /* Animated Meme Sticker Stage */
+  .sticker-stage {
+    position: relative;
+    height: 158px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background: radial-gradient(circle at center, #261752 0%, #100a24 100%);
+    border: 2px dashed var(--panel-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .meme-banner {
+    position: absolute;
+    top: 8px;
+    background: var(--yellow);
+    color: #0b0716;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    border: 2px solid #0b0716;
+    text-transform: uppercase;
+    z-index: 3;
+    box-shadow: 2px 2px 0 #0b0716;
+  }
+
+  .emoji-hero {
+    font-size: 64px;
+    line-height: 1;
+    z-index: 2;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.6));
+    animation: heroBounce 1.4s ease-in-out infinite;
+  }
+
+  .emoji-sub {
+    font-size: 24px;
+    margin-top: 4px;
+    z-index: 2;
+    animation: subWiggle 0.9s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-9px) scale(1.07); }
+  }
+
+  @keyframes subWiggle {
+    from { transform: rotate(-6deg); }
+    to { transform: rotate(6deg); }
+  }
+
+  .floating-particle {
+    position: absolute;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp 2.2s linear forwards;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(35px) scale(0.6); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-85px) scale(1.2) rotate(18deg); }
+  }
+
+  .round-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--marigold);
+    background: rgba(255, 153, 51, 0.14);
+    border: 1px solid rgba(255, 153, 51, 0.45);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  h1.question-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 21px;
+    line-height: 1.28;
+    margin: 0 0 8px;
+    color: #ffffff;
+  }
+
+  .sub-banter {
+    font-size: 13.5px;
+    color: var(--muted);
+    min-height: 38px;
+    margin: 0 0 14px;
+    line-height: 1.4;
+  }
+
+  /* Interactive Arena */
+  .arena {
+    position: relative;
+    width: 100%;
+    height: 185px;
+    background: rgba(11, 7, 22, 0.65);
+    border: 2px solid var(--panel-border);
+    border-radius: 16px;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+
+  .arcade-btn {
+    position: absolute;
+    border: 3px solid #0b0716;
+    border-radius: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 11px 18px;
+    cursor: pointer;
+    transition: left 0.18s cubic-bezier(.22,1,.36,1), top 0.18s cubic-bezier(.22,1,.36,1), transform 0.12s ease;
+    white-space: nowrap;
+    z-index: 5;
+  }
+
+  .arcade-btn:active {
+    transform: scale(0.94);
+  }
+
+  .btn-yes {
+    background: var(--mint);
+    color: #0b0716;
+    box-shadow: 0 5px 0 #009e66;
+    left: 22px;
+    top: 66px;
+  }
+
+  .btn-no {
+    background: var(--pink);
+    color: #ffffff;
+    box-shadow: 0 5px 0 #9e114d;
+    right: 22px;
+    top: 66px;
+  }
+
+  .decoy-btn {
+    position: absolute;
+    background: #2b1d52;
+    color: var(--muted);
+    border: 2px solid var(--panel-border);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    cursor: pointer;
+    z-index: 3;
+    animation: popIn 0.2s ease;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  /* Mini-game overlays inside arena */
+  .mini-panel {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .mini-panel.active {
+    display: flex;
+  }
+
+  .meter-track {
+    width: 88%;
+    height: 22px;
+    background: #0b0716;
+    border: 2px solid var(--cyan);
+    border-radius: 999px;
+    overflow: hidden;
+    padding: 2px;
+  }
+
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--marigold), var(--pink), var(--mint));
+    border-radius: 999px;
+    transition: width 0.12s ease;
+  }
+
+  .tap-pad {
+    background: linear-gradient(135deg, var(--mint), var(--cyan));
+    color: #0b0716;
+    border: 3px solid #0b0716;
+    box-shadow: 0 5px 0 #008c9e;
+    border-radius: 14px;
+    padding: 12px 22px;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .tap-pad:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #008c9e;
+  }
+
+  /* 3x3 Captcha Grid */
+  .captcha-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 210px;
+  }
+
+  .tile {
+    background: #231647;
+    border: 2px solid var(--panel-border);
+    border-radius: 10px;
+    font-size: 24px;
+    padding: 6px 0;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+
+  .tile:active {
+    transform: scale(0.9);
+  }
+
+  /* Finale Certificate */
+  .finale {
+    display: none;
+    text-align: center;
+  }
+
+  .finale.active {
+    display: block;
+    animation: popIn 0.35s cubic-bezier(.22,1,.36,1);
+  }
+
+  .cert-card {
+    background: linear-gradient(160deg, #1f1442 0%, #120b29 100%);
+    border: 2px solid var(--mint);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 12px;
+    text-align: left;
+    box-shadow: 0 0 25px rgba(0, 245, 160, 0.2);
+  }
+
+  .cert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--panel-border);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--mint);
+  }
+
+  .cert-row {
+    font-size: 13px;
+    margin: 6px 0;
+    color: var(--text);
+  }
+
+  .cert-row span {
+    color: var(--yellow);
+    font-weight: 700;
+  }
+
+  .stamp-badge {
+    margin-top: 12px;
+    display: inline-block;
+    border: 3px solid var(--pink);
+    color: var(--pink);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    transform: rotate(-3deg);
+    letter-spacing: 1px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--yellow);
+    color: #0b0716;
+    border: 3px solid #0b0716;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 9px 16px;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 #0b0716;
+    z-index: 99;
+    transition: transform 0.25s cubic-bezier(.22,1,.36,1);
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
 </head>
-<body class="flex flex-col items-center justify-center p-3 sm:p-5 relative select-none">
+<body>
 
-  <!-- Celebration Confetti Canvas -->
-  <canvas id="confetti-canvas"></canvas>
+<div class="os-window" id="osWindow">
+  <div class="title-bar">
+    <div class="title-dots">
+      <span class="dot y"></span>
+      <span class="dot g"></span>
+      <span class="dot c"></span>
+    </div>
+    <span>PYAAR_OS_v2026 // JANHAVI.EXE</span>
+    <span>🔒 LOCKED</span>
+  </div>
 
-  <!-- Retro Y2K / Desi Street-Pop OS Window -->
-  <main
-    id="os-window"
-    class="relative z-10 w-full max-w-md bg-indigoPanel/95 backdrop-blur-xl border-2 border-cyberMint rounded-2xl arcade-window overflow-hidden flex flex-col justify-between min-h-[600px]"
-  >
-    <!-- Y2K Window Title Bar -->
-    <header class="bg-gradient-to-r from-raniPink via-fuchsia-600 to-marigold px-3.5 py-2.5 flex items-center justify-between border-b-2 border-cyberMint">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-3 h-3 rounded-full bg-cyberMint border border-black shrink-0"></span>
-        <span class="font-mono text-[11px] sm:text-xs font-extrabold tracking-tight text-white truncate">
-          PYAAR_OS_v2026.exe — [RESTRICTED]
-        </span>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Sound Toggle Button -->
-        <button
-          id="sound-btn"
-          type="button"
-          aria-label="Toggle Sound"
-          class="bg-obsidian/80 hover:bg-obsidian text-cyberMint border border-cyberMint/70 rounded-lg px-2 py-0.5 font-mono text-xs font-bold cursor-pointer active:scale-95"
-        >
-          🔊 ON
-        </button>
-        <!-- Decorative Window Badges -->
-        <span class="bg-obsidian text-marigold border border-black rounded px-1.5 py-0.5 font-mono text-[10px] font-extrabold">
-          🔒
-        </span>
-      </div>
-    </header>
+  <div class="hud-strip">
+    <span id="statusText">SCANNING DIL...</span>
+    <span class="bpm-pill"><span class="heart-pulse">💓</span> <span id="bpmVal">118</span> BPM</span>
+  </div>
 
-    <!-- Live Dil-O-Meter (BPM) Status Strip -->
-    <div class="bg-obsidian/90 border-b border-white/10 px-3.5 py-2 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="text-xs font-mono font-extrabold text-raniPink uppercase">💓 DIL-O-METER:</span>
-        <span id="bpm-readout" class="font-mono text-xs sm:text-sm font-extrabold text-cyberMint">118 BPM</span>
-      </div>
-      <!-- Animated SVG Heartbeat Waveform -->
-      <svg class="w-24 h-5 overflow-visible" viewBox="0 0 120 24" fill="none">
-        <path
-          class="ecg-path"
-          d="M0 12 L25 12 L32 4 L40 21 L48 2 L56 18 L63 12 L120 12"
-          stroke="#00f5a0"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-      <span id="level-pill" class="bg-marigold/20 text-marigold border border-marigold/50 font-mono text-[10px] font-extrabold px-2 py-0.5 rounded-full">
-        LVL 1/4
-      </span>
+  <div class="content" id="gameScreen">
+    <div class="sticker-stage" id="stickerStage">
+      <div class="meme-banner" id="memeBanner">SYSTEM BOOT: ANANYA -> JANHAVI</div>
+      <div class="emoji-hero" id="emojiHero">🥺</div>
+      <div class="emoji-sub" id="emojiSub">👉👈✨</div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- VIEW 1: 4-ROUND HINGLISH COMEDY GAUNTLET                  -->
-    <!-- ========================================================= -->
-    <section id="game-stage" class="flex-1 flex flex-col justify-between p-4 sm:p-5 gap-3">
-      <!-- Animated Desi Character / Emoji Sticker Stage -->
-      <div
-        id="sticker-stage-box"
-        class="relative w-full bg-obsidian/85 border-2 border-white/15 rounded-2xl p-3 flex flex-col items-center justify-center overflow-hidden"
-      >
-        <!-- Top Status Ticker -->
-        <div class="w-full flex items-center justify-between mb-1">
-          <span id="stage-badge" class="bg-raniPink text-white font-mono text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">
-            SYSTEM SCAN
-          </span>
-          <span id="stage-subtag" class="font-mono text-[10px] font-bold text-cyberMint">
-            LIE_DETECTOR: READY
-          </span>
+    <div class="round-tag" id="roundTag">LEVEL 01 // DIL KI BAAT</div>
+    <h1 class="question-text" id="questionText">
+      Pehle sach sach batao Janhavi... is Ananya your favorite insaan in the whole world? 👀✨
+    </h1>
+    <p class="sub-banter" id="subBanter">
+      Soch samajh ke click karna, galat jawaab pe system crash ho sakta hai 🚨
+    </p>
+
+    <div class="arena" id="arena">
+      <!-- Standard Dual Buttons -->
+      <button class="arcade-btn btn-yes" id="yesBtn">Haan bilkul! 💚</button>
+      <button class="arcade-btn btn-no" id="noBtn">Bilkul nahi 😒</button>
+
+      <!-- Round 3 Stamp Panel -->
+      <div class="mini-panel" id="stampPanel">
+        <div style="font-size:12px;color:var(--cyan);font-weight:700;">
+          SARKARI STAMP PAPER SIGN KARO (4 TAPS) 📜
         </div>
-
-        <!-- Crisp Self-Contained Animated Sticker Display -->
-        <div class="relative w-full h-28 sm:h-32 flex items-center justify-center my-0.5">
-          <span id="orbit-left" class="mini-orbit text-2xl sm:text-3xl absolute left-5 top-3">💫</span>
-          <span id="orbit-right" class="mini-orbit text-2xl sm:text-3xl absolute right-5 bottom-3" style="animation-delay: 0.4s;">💓</span>
-
-          <div id="main-sticker" class="anim-bounce flex flex-col items-center justify-center">
-            <div id="sticker-emoji" class="text-6xl sm:text-7xl leading-none drop-shadow-[0_6px_14px_rgba(255,42,133,0.45)]">
-              🥺
-            </div>
-            <div id="sticker-hands" class="text-2xl sm:text-3xl -mt-1">
-              👉👈
-            </div>
-          </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="stampFill"></div>
         </div>
+        <button class="tap-pad" id="stampTapBtn">✍️ STAMP LAGAO (0/4)</button>
+      </div>
 
-        <!-- Bottom Live Reaction Commentary -->
-        <div class="w-full bg-indigoPanel border border-cyberMint/30 rounded-xl px-3 py-1.5 text-center">
-          <p id="sticker-commentary" class="font-mono text-xs font-bold text-amber-200 leading-snug">
-            Dil dhak-dhak kar raha hai... sach bolna aaj! 👀💓
-          </p>
+      <!-- Round 4 Captcha Panel -->
+      <div class="mini-panel" id="captchaPanel">
+        <div style="font-size:12px;color:var(--yellow);font-weight:800;" id="captchaPrompt">
+          PYAAR CAPTCHA: Tap the GREEN HEART 💚
         </div>
+        <div class="captcha-grid" id="captchaGrid"></div>
       </div>
 
-      <!-- Prompt Question Box -->
-      <div class="text-center space-y-1.5 px-1">
-        <h1 id="prompt-title" class="font-display text-lg sm:text-xl font-extrabold text-white leading-snug">
-          System Check: Pehle sach batao... am I your favorite insaan on Earth? 👀✨
-        </h1>
-        <p id="prompt-subtitle" class="text-xs sm:text-sm font-semibold text-pink-200/90">
-          Galat button dabaya toh Desi Lie Detector alarm bajega 🚨
-        </p>
-      </div>
-
-      <!-- Progress Meter (Used in Round 3 Stamp Paper & Round 4C Ishq Power) -->
-      <div id="meter-container" class="hidden w-full bg-obsidian border border-cyberMint/40 rounded-xl p-2.5">
-        <div class="flex items-center justify-between font-mono text-[11px] font-extrabold mb-1">
-          <span id="meter-label" class="text-cyberMint">🔏 SARKARI MOHAR (STAMP):</span>
-          <span id="meter-value" class="text-marigold">0%</span>
+      <!-- Round 4 Ishq Charge Panel -->
+      <div class="mini-panel" id="chargePanel">
+        <div style="font-size:12px;color:var(--mint);font-weight:800;">
+          FINAL BOSS: FILL ANANYA'S ISHQ METER TO 100%! 🔥
         </div>
-        <div class="w-full h-3.5 bg-white/10 rounded-full overflow-hidden p-0.5">
-          <div
-            id="meter-fill"
-            class="h-full bg-gradient-to-r from-marigold via-raniPink to-cyberMint rounded-full transition-all duration-100"
-            style="width: 0%"
-          ></div>
+        <div class="meter-track">
+          <div class="meter-fill" id="ishqFill"></div>
         </div>
+        <button class="tap-pad" id="ishqTapBtn">💘 TAP FAST TO LOCK GF STATUS!</button>
       </div>
+    </div>
+  </div>
 
-      <!-- Stage 4B: Inline Aadhaar / Pyaar Verification 3x3 Arcade Grid -->
-      <div id="captcha-container" class="hidden w-full bg-obsidian border-2 border-marigold rounded-2xl p-3">
-        <div class="flex items-center justify-between mb-2">
-          <span class="bg-marigold text-black font-mono text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">
-            PYAAR CAPTCHA 🤖
-          </span>
-          <span id="captcha-hint" class="font-mono text-xs font-extrabold text-cyberMint">
-            Tap the Ring 💍!
-          </span>
-        </div>
-        <div id="captcha-grid" class="grid grid-cols-3 gap-2"></div>
+  <!-- Celebration Finale -->
+  <div class="content finale" id="finaleScreen">
+    <div class="sticker-stage" id="finaleStage" style="border-color: var(--mint);">
+      <div class="meme-banner" style="background: var(--mint);">MISSION ACCOMPLISHED 🎉</div>
+      <div class="emoji-hero">🥳💃🕺</div>
+      <div class="emoji-sub">💍💘🌹✨</div>
+    </div>
+
+    <div class="round-tag" style="color:var(--mint);border-color:var(--mint);">
+      STATUS: OFFICIALLY TAKEN ✅
+    </div>
+    <h1 class="question-text" style="font-size:23px;">
+      JANHAVI SAID YES TO ANANYA!! 🎉🥳💘
+    </h1>
+    <p class="sub-banter" style="margin-bottom:8px;">
+      Ab koi undo, refund, ya back button nahi chalega! Party kab de rahi ho? 🍕🍦
+    </p>
+
+    <div class="cert-card">
+      <div class="cert-header">
+        <span>CERT ID: PYAAR-2026-VIP</span>
+        <span>VERIFIED ✅</span>
       </div>
-
-      <!-- Dedicated Interactive Button Arena (Strictly Clamped Bounds, High Z-Index) -->
-      <div
-        id="button-arena"
-        class="relative w-full min-h-[156px] bg-obsidian/70 border-2 border-dashed border-white/20 rounded-2xl flex flex-wrap items-center justify-center gap-3 p-3 overflow-hidden"
-      >
-        <button
-          id="btn-primary"
-          type="button"
-          class="arcade-btn relative z-30 bg-cyberMint hover:bg-emerald-300 text-obsidian font-display font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-xl border-2 border-black whitespace-nowrap"
-        >
-          100% Haan! 💖
-        </button>
-
-        <button
-          id="btn-secondary"
-          type="button"
-          class="arcade-btn relative z-20 bg-raniPink hover:bg-pink-500 text-white font-display font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-xl border-2 border-black whitespace-nowrap"
-        >
-          Bilkul nahi 😒
-        </button>
+      <div class="cert-row">👑 Official Girlfriend: <span>Janhavi</span></div>
+      <div class="cert-row">😎 Lucky Boyfriend: <span>Ananya</span></div>
+      <div class="cert-row">🍟 Perks Included: <span>Unlimited Fries, Momos & Long Drives</span></div>
+      <div class="cert-row">⏳ Validity: <span>Lifetime (No Expiry / No Escape)</span></div>
+      <div style="text-align:center;">
+        <div class="stamp-badge">APPROVED BY DESTINY.EXE</div>
       </div>
+    </div>
+  </div>
+</div>
 
-      <!-- Footer Status Bar -->
-      <div class="text-center">
-        <p id="arena-status" class="font-mono text-[11px] font-bold text-cyberMint/90 min-h-[18px]">
-          [TIP]: Soch samajh ke click karna Madam Ji 😜
-        </p>
-      </div>
-    </section>
+<div class="toast" id="toast"></div>
 
-    <!-- ========================================================= -->
-    <!-- VIEW 2: GRAND FINALE — OFFICIAL SARKARI GF CERTIFICATE    -->
-    <!-- ========================================================= -->
-    <section id="finale-stage" class="hidden flex-1 flex flex-col justify-between p-4 sm:p-5 gap-3 text-center">
-      <div class="space-y-1">
-        <span class="inline-block bg-cyberMint text-obsidian font-mono text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">
-          🚨 BREAKING NEWS • RISHTA CONFIRMED 🔒
-        </span>
-        <h2 id="finale-heading" class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          USNE HAAN BOL DIYA!! 🎉🥳💘
-        </h2>
-        <p id="finale-subheading" class="text-xs sm:text-sm font-bold text-marigold">
-          Mithai baanto! Aaj se party shuru! 🍬💃🕺
-        </p>
-      </div>
+<script>
+  // Anti-escape lock
+  history.pushState(null, "", location.href);
+  window.addEventListener("popstate", () => {
+    history.pushState(null, "", location.href);
+    showToast("🚨 OYE JANHAVI! Back button kaam nahi karega! Pehle Ananya ko haan bolo 😂🔒");
+    playTone(180, "sawtooth", 0.18);
+  });
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      showToast("😂 Escape key disabled by Ananya!");
+    }
+  });
 
-      <!-- Dancing Desi Celebration Sticker Box -->
-      <div class="bg-obsidian/90 border-2 border-raniPink rounded-2xl p-3 flex flex-col items-center justify-center relative overflow-hidden">
-        <div class="flex items-center justify-center gap-4 text-4xl sm:text-5xl py-1">
-          <span class="anim-wobble">💃</span>
-          <span class="anim-bounce text-5xl sm:text-6xl">🥳</span>
-          <span class="anim-wobble" style="animation-delay: 0.25s;">🕺</span>
-        </div>
-        <p class="font-mono text-xs font-extrabold text-cyberMint mt-1">
-          "Pata tha aakhir mein Haan hi bologi!" 😎🏆
-        </p>
-      </div>
+  // Web Audio Synthesizer for retro & Bollywood sound effects
+  let audioCtx = null;
+  function playTone(freq, type = "sine", duration = 0.15, delay = 0) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration);
+    } catch (e) {}
+  }
 
-      <!-- Official Sarkari Girlfriend Certificate (PYAAR-2026-VIP) -->
-      <div class="bg-gradient-to-br from-amber-100 via-yellow-50 to-pink-100 text-obsidian border-2 border-marigold rounded-2xl p-3.5 text-left shadow-[5px_5px_0px_#ff9933] space-y-2">
-        <div class="flex items-center justify-between border-b-2 border-obsidian/20 pb-1.5">
-          <div>
-            <p class="font-mono text-[10px] font-extrabold uppercase tracking-wider text-raniPink">
-              GOVERNMENT OF ISHQ • SARKARI PASS
-            </p>
-            <h3 class="font-display text-sm sm:text-base font-extrabold text-obsidian">
-              Official Girlfriend Certificate 📜
-            </h3>
-          </div>
-          <span class="bg-obsidian text-cyberMint font-mono text-[10px] font-extrabold px-2 py-1 rounded">
-            PYAAR-2026-VIP
-          </span>
-        </div>
+  function playBollywoodDrama() {
+    playTone(220, "sawtooth", 0.16, 0);
+    playTone(207, "sawtooth", 0.16, 0.18);
+    playTone(196, "sawtooth", 0.45, 0.36);
+  }
 
-        <div class="font-mono text-xs font-bold space-y-1">
-          <p>ISSUED TO: <span id="cert-name" class="text-raniPink font-extrabold underline">Madam Ji</span></p>
-          <p id="cert-time" class="text-[11px] text-gray-700">VERIFIED & LOCKED • ZERO ESCAPE</p>
-        </div>
+  function playVictoryFanfare() {
+    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+    notes.forEach((n, i) => playTone(n, "triangle", 0.18, i * 0.11));
+  }
 
-        <ul class="text-xs font-bold space-y-1 pt-1 border-t border-obsidian/15">
-          <li>🥟 Unlimited PaniPuri & Momos Pass (24/7 Valid)</li>
-          <li>🎧 Free Head Massage & Dramatic Rant Listener</li>
-          <li>🍟 Official Right to Steal My French Fries</li>
-          <li>🔒 Policy: No Return / No Exchange / Lifetime Warranty</li>
-        </ul>
-      </div>
+  // UI Helpers
+  const osWindow = document.getElementById("osWindow");
+  const stickerStage = document.getElementById("stickerStage");
+  const memeBanner = document.getElementById("memeBanner");
+  const emojiHero = document.getElementById("emojiHero");
+  const emojiSub = document.getElementById("emojiSub");
+  const roundTag = document.getElementById("roundTag");
+  const questionText = document.getElementById("questionText");
+  const subBanter = document.getElementById("subBanter");
+  const arena = document.getElementById("arena");
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const bpmVal = document.getElementById("bpmVal");
+  const statusText = document.getElementById("statusText");
+  const toast = document.getElementById("toast");
 
-      <!-- Bottom Locked Status & Confetti Replay -->
-      <div class="flex items-center justify-between gap-2 pt-1">
-        <span class="bg-obsidian border border-cyberMint/50 text-cyberMint font-mono text-[11px] font-extrabold px-3 py-2 rounded-xl">
-          🔒 BACK BUTTON DELETED
-        </span>
-        <button
-          id="more-confetti-btn"
-          type="button"
-          class="arcade-btn bg-raniPink hover:bg-pink-500 text-white font-display font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-black"
-        >
-          Aur Confetti! 🎉
-        </button>
-      </div>
-    </section>
-  </main>
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
 
-  <!-- Floating Toast Alert -->
-  <div
-    id="toast-box"
-    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-obsidian border-2 border-cyberMint text-white font-mono text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 text-center max-w-[92vw]"
-  ></div>
+  function shakeWindow() {
+    osWindow.classList.remove("shake");
+    void osWindow.offsetWidth;
+    osWindow.classList.add("shake");
+  }
 
-  <script>
-    /* =========================================================================
-       PYAAR-OS v2026 STATE & CONFIGURATION
-       ========================================================================= */
-    const state = {
-      recipientName: 'Madam Ji',
-      round: 1,
-      r1NoDodges: 0,
-      r3StampPercent: 0,
-      r3HoldInterval: null,
-      r3Completed: false,
-      r3RefuseCount: 0,
-      r4Stage: '4A', // '4A' (chase), '4B' (captcha), '4C' (ishq charge), 'DONE'
-      r4YesDodges: 0,
-      r4NoDodges: 0,
-      r4CaptchaShuffled: false,
-      r4ChargePercent: 0,
-      r4DecayInterval: null,
-      isMuted: false
+  function setMood(banner, hero, sub, bpm, particles = ["💖", "✨"]) {
+    memeBanner.textContent = banner;
+    emojiHero.textContent = hero;
+    emojiSub.textContent = sub;
+    bpmVal.textContent = bpm;
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => spawnParticle(stickerStage, particles[i % particles.length]), i * 160);
+    }
+  }
+
+  function spawnParticle(container, char) {
+    const p = document.createElement("div");
+    p.className = "floating-particle";
+    p.textContent = char;
+    p.style.left = (15 + Math.random() * 70) + "%";
+    p.style.bottom = "14px";
+    container.appendChild(p);
+    setTimeout(() => p.remove(), 2200);
+  }
+
+  // Safe bounded movement inside arena
+  function moveButtonSafely(btn, avoidBtn = null) {
+    const aRect = arena.getBoundingClientRect();
+    const bWidth = btn.offsetWidth || 120;
+    const bHeight = btn.offsetHeight || 44;
+    const pad = 12;
+    const maxX = Math.max(pad, aRect.width - bWidth - pad);
+    const maxY = Math.max(pad, aRect.height - bHeight - pad);
+
+    let newX = pad + Math.random() * (maxX - pad);
+    let newY = pad + Math.random() * (maxY - pad);
+
+    if (avoidBtn) {
+      const oLeft = parseFloat(avoidBtn.style.left) || 22;
+      const oTop = parseFloat(avoidBtn.style.top) || 66;
+      if (Math.abs(newX - oLeft) < 95 && Math.abs(newY - oTop) < 55) {
+        newX = oLeft > aRect.width / 2 ? pad : maxX;
+        newY = oTop > aRect.height / 2 ? pad : maxY;
+      }
+    }
+
+    btn.style.right = "auto";
+    btn.style.left = Math.round(newX) + "px";
+    btn.style.top = Math.round(newY) + "px";
+  }
+
+  function clearDecoys() {
+    arena.querySelectorAll(".decoy-btn").forEach(d => d.remove());
+  }
+
+  function resetButtonsLayout() {
+    clearDecoys();
+    yesBtn.style.display = "block";
+    noBtn.style.display = "block";
+    yesBtn.style.left = "20px";
+    yesBtn.style.top = "68px";
+    yesBtn.style.right = "auto";
+    yesBtn.style.transform = "scale(1)";
+    noBtn.style.left = "auto";
+    noBtn.style.right = "20px";
+    noBtn.style.top = "68px";
+    noBtn.style.transform = "scale(1)";
+  }
+
+  // Game State Machine
+  let round = 1;
+  let r1NoCount = 0;
+  let r4Dodges = 0;
+  let captchaStep = 0;
+  let ishqProgress = 0;
+  let ishqDrainTimer = null;
+
+  function loadRound(r) {
+    round = r;
+    document.querySelectorAll(".mini-panel").forEach(p => p.classList.remove("active"));
+    resetButtonsLayout();
+
+    if (r === 1) {
+      statusText.textContent = "ROUND 1/4: LOYALTY";
+      roundTag.textContent = "LEVEL 01 // DIL KI BAAT";
+      questionText.textContent = "Pehle sach sach batao Janhavi... is Ananya your favorite insaan in the whole world? 👀✨";
+      subBanter.textContent = "Soch samajh ke click karna, galat jawaab pe system crash ho sakta hai 🚨";
+      yesBtn.textContent = "Haan bilkul! 💚";
+      noBtn.textContent = "Bilkul nahi 😒";
+      setMood("SYSTEM BOOT: ANANYA -> JANHAVI", "🥺", "👉👈✨", 118, ["✨", "👀"]);
+    }
+
+    if (r === 2) {
+      statusText.textContent = "ROUND 2/4: LIE DETECTOR";
+      roundTag.textContent = "LEVEL 02 // SACHAI KA TEST";
+      questionText.textContent = "Zyaada cute, funny, aur smart kaun hai hum dono mein? 😎🔥";
+      subBanter.textContent = "Lie detector sensor active hai Janhavi, jhooth pakda jayega 🤥📡";
+      yesBtn.textContent = "Ananya hi hai 🏆";
+      noBtn.textContent = "Main hoon (Janhavi) 💅";
+      setMood("LIE DETECTOR: ARMED", "🧐", "📡⚡", 126, ["⚡", "😎"]);
+    }
+
+    if (r === 3) {
+      statusText.textContent = "ROUND 3/4: FRIES TREATY";
+      roundTag.textContent = "LEVEL 03 // SARKARI AGREEMENT";
+      questionText.textContent = "Janhavi, promise karo: apne French fries Ananya ke saath share karogi & kabhi-kabhi movie usse choose karne dogi? 🍟🎬";
+      subBanter.textContent = "Bina fries share kiye GF license approve nahi hoga! 📜";
+      yesBtn.textContent = "Promise karti hoon 🤝";
+      noBtn.textContent = "Kabhi nahi! 🍟";
+      setMood("CONTRACT PENDING...", "🍟", "📜✍️", 134, ["🍟", "🎬"]);
+    }
+
+    if (r === 4) {
+      statusText.textContent = "FINAL BOSS // PROPOSE.EXE";
+      roundTag.textContent = "FINAL LEVEL // DIL KA FAISLA 💘";
+      questionText.textContent = "Janhavi, kya tum Ananya ki girlfriend banogi?? 🥺👉👈";
+      subBanter.textContent = "Itni aasani se 'Haan' click nahi hoga... pehle Ananya ko pakad ke dikhao! 😜";
+      yesBtn.textContent = "HAAN BANUNGI! 💚";
+      noBtn.textContent = "Nahi 🙈";
+      r4Dodges = 0;
+      setMood("FINAL BOSS UNLOCKED!", "💓", "🌹💍✨", 148, ["💘", "🌹", "✨"]);
+    }
+  }
+
+  // YES Button Handler
+  yesBtn.addEventListener("click", () => {
+    playTone(580, "triangle", 0.14);
+
+    if (round === 1) {
+      showToast("Smart choice Janhavi! 😎 Moving to Level 2...");
+      loadRound(2);
+      return;
+    }
+
+    if (round === 2) {
+      showToast("100% Sach! Ananya approves 🏆");
+      loadRound(3);
+      return;
+    }
+
+    if (round === 3) {
+      // Open Sarkari Stamp mini-panel
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      clearDecoys();
+      const stampPanel = document.getElementById("stampPanel");
+      const stampTapBtn = document.getElementById("stampTapBtn");
+      const stampFill = document.getElementById("stampFill");
+      let taps = 0;
+      stampFill.style.width = "0%";
+      stampTapBtn.textContent = "✍️ STAMP LAGAO (0/4)";
+      stampPanel.classList.add("active");
+      setMood("SIGNING TREATY...", "✍️", "📜🍟", 140, ["📜", "✨"]);
+
+      stampTapBtn.onclick = () => {
+        taps++;
+        playTone(440 + taps * 90, "sine", 0.12);
+        stampFill.style.width = (taps * 25) + "%";
+        stampTapBtn.textContent = `✍️ STAMP LAGAO (${taps}/4)`;
+        spawnParticle(stickerStage, "🍟");
+        if (taps >= 4) {
+          showToast("Treaty Signed! Ready for Final Boss 💘");
+          setTimeout(() => loadRound(4), 350);
+        }
+      };
+      return;
+    }
+
+    if (round === 4) {
+      // Stage 1: 4-Dodge Chase
+      if (r4Dodges < 4) {
+        r4Dodges++;
+        const taunts = [
+          "Hehe! Ananya ko itna mat bhagao Janhavi! 😜",
+          "Thoda bhaav toh khaane do! Phir se try karo 💨",
+          "Bas 2 baar aur pakad lo! 😅",
+          "Last dodge! Ab pakka click ho jayega 👀"
+        ];
+        subBanter.textContent = taunts[r4Dodges - 1];
+        setMood(`DODGE ${r4Dodges}/4!`, "😜", "💨🏃‍♂️", 150 + r4Dodges * 4, ["💨", "😜"]);
+        moveButtonSafely(yesBtn, noBtn);
+        spawnDecoy("Nahi 🤡");
+        playTone(680, "sine", 0.1);
+        return;
+      }
+
+      // Stage 2: Launch Pyaar Captcha
+      startCaptchaChallenge();
+    }
+  });
+
+  // NO Button Handler
+  noBtn.addEventListener("click", () => {
+    if (round === 1) {
+      r1NoCount++;
+      playTone(230, "sawtooth", 0.15);
+      shakeWindow();
+      const excuses = [
+        "Mummy ko bata dunga ki Janhavi jhooth bol rahi hai 😭",
+        "Error 404: 'Bilkul nahi' option India mein ban hai 🚫",
+        "Last warning! Destiny auto-correcting your answer... 🔮"
+      ];
+      if (r1NoCount <= 3) {
+        subBanter.textContent = excuses[r1NoCount - 1];
+        setMood("GALAT JAWAAB ALERT!", "😭", "💔🚨", 132, ["😭", "💔"]);
+        moveButtonSafely(noBtn, yesBtn);
+      } else {
+        noBtn.textContent = "Haan Ananya hi hai 😌";
+        noBtn.style.background = "var(--mint)";
+        noBtn.style.color = "#0b0716";
+        showToast("🔮 Destiny ne option fix kar diya!");
+        setTimeout(() => loadRound(2), 650);
+      }
+      return;
+    }
+
+    if (round === 2) {
+      playBollywoodDrama();
+      shakeWindow();
+      setMood("🚨 JHOOTH PAKDA GAYA! 🚨", "🤥", "📢💥", 155, ["🚨", "🤥"]);
+      subBanter.textContent = "CHAL JHOOTHI! Lie detector alarm baj gaya! Sahi button dabao 😂";
+      noBtn.textContent = "Okay fine, Ananya 🏆";
+      noBtn.style.background = "var(--cyan)";
+      noBtn.style.color = "#0b0716";
+      noBtn.onclick = () => loadRound(3);
+      return;
+    }
+
+    if (round === 3) {
+      playTone(250, "square", 0.14);
+      shakeWindow();
+      subBanter.textContent = "Bina fries share kiye aage nahi badh sakti Janhavi! 🍟😤";
+      moveButtonSafely(noBtn, yesBtn);
+      spawnDecoy("Fries do 🍟");
+      return;
+    }
+
+    if (round === 4) {
+      playTone(210, "sawtooth", 0.16);
+      shakeWindow();
+      subBanter.textContent = "Nahi button kharab ho chuka hai! Green wala pakdo Janhavi 😂💚";
+      setMood("NO BUTTON BROKEN!", "😱", "🛠️💔", 162, ["😱", "💔"]);
+      moveButtonSafely(noBtn, yesBtn);
+      spawnDecoy("Nahi 🤡");
+    }
+  });
+
+  function spawnDecoy(label) {
+    if (arena.querySelectorAll(".decoy-btn").length >= 4) return;
+    const d = document.createElement("button");
+    d.className = "decoy-btn";
+    d.textContent = label;
+    d.style.left = (15 + Math.random() * 65) + "%";
+    d.style.top = (15 + Math.random() * 65) + "%";
+    d.onclick = () => {
+      playTone(320, "sine", 0.08);
+      d.textContent = "💨";
+      setTimeout(() => d.remove(), 180);
+      showToast("Nakli button tha! Green wala pakdo 😂");
     };
+    arena.appendChild(d);
+  }
 
-    /* =========================================================================
-       SAFE BOUNDED MOVEMENT INSIDE ARENA (PREVENTS OFF-SCREEN / STUCK BUTTONS)
-       ========================================================================= */
-    function nudgeButtonSafely(btn, arena) {
-      if (!btn || !arena) return;
-      const arenaRect = arena.getBoundingClientRect();
-      const btnRect = btn.getBoundingClientRect();
+  // Round 4 Stage 2: Shuffling Pyaar Captcha
+  function startCaptchaChallenge() {
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    clearDecoys();
+    captchaStep = 0;
+    const panel = document.getElementById("captchaPanel");
+    const prompt = document.getElementById("captchaPrompt");
+    panel.classList.add("active");
+    prompt.textContent = "SECURITY CHECK: Tap the GREEN HEART 💚";
+    setMood("ROBOT VERIFICATION 🤖", "🧐", "💚🔍", 158, ["🔍", "💚"]);
+    renderCaptchaTiles();
+  }
 
-      // Calculate safe horizontal & vertical travel range inside the arena box
-      const maxDx = Math.max(18, Math.floor((arenaRect.width - btnRect.width) * 0.42));
-      const maxDy = Math.max(14, Math.floor((arenaRect.height - btnRect.height) * 0.42));
+  function renderCaptchaTiles() {
+    const grid = document.getElementById("captchaGrid");
+    const prompt = document.getElementById("captchaPrompt");
+    grid.innerHTML = "";
+    const icons = ["💔", "🤡", "🌵", "🐸", "💚", "🌶️", "🧦", "🪨", "👻"];
+    icons.sort(() => Math.random() - 0.5);
 
-      // Ensure noticeable movement on every tap
-      const signX = Math.random() < 0.5 ? -1 : 1;
-      const signY = Math.random() < 0.5 ? -1 : 1;
-      const dx = signX * (Math.floor(maxDx * 0.45) + Math.floor(Math.random() * (maxDx * 0.55)));
-      const dy = signY * (Math.floor(maxDy * 0.45) + Math.floor(Math.random() * (maxDy * 0.55)));
-
-      btn.style.transform = `translate(${dx}px, ${dy}px)`;
-    }
-
-    function resetButtonStyle(btn) {
-      if (!btn) return;
-      btn.style.transform = 'translate(0px, 0px) scale(1) rotate(0deg)';
-      btn.classList.remove('hidden');
-    }
-
-    /* =========================================================================
-       VISUAL STAGE & DIL-O-METER UPDATER
-       ========================================================================= */
-    function updateStageVisuals({ emoji, hands, anim, commentary, badge, subtag, bpm, leftOrbit, rightOrbit, siren }) {
-      const emojiEl = document.getElementById('sticker-emoji');
-      const handsEl = document.getElementById('sticker-hands');
-      const mainSticker = document.getElementById('main-sticker');
-      const commEl = document.getElementById('sticker-commentary');
-      const badgeEl = document.getElementById('stage-badge');
-      const subtagEl = document.getElementById('stage-subtag');
-      const bpmEl = document.getElementById('bpm-readout');
-      const leftEl = document.getElementById('orbit-left');
-      const rightEl = document.getElementById('orbit-right');
-      const boxEl = document.getElementById('sticker-stage-box');
-
-      if (emoji !== undefined) emojiEl.textContent = emoji;
-      if (hands !== undefined) handsEl.textContent = hands;
-      if (commentary !== undefined) commEl.textContent = commentary;
-      if (badge !== undefined) badgeEl.textContent = badge;
-      if (subtag !== undefined) subtagEl.textContent = subtag;
-      if (bpm !== undefined) bpmEl.textContent = `${bpm} BPM`;
-      if (leftOrbit !== undefined) leftEl.textContent = leftOrbit;
-      if (rightOrbit !== undefined) rightEl.textContent = rightOrbit;
-
-      mainSticker.className = `flex flex-col items-center justify-center ${anim || 'anim-bounce'}`;
-
-      if (siren) {
-        boxEl.classList.add('siren-active');
-      } else {
-        boxEl.classList.remove('siren-active');
-      }
-    }
-
-    /* =========================================================================
-       ANTI-ESCAPE LOCK (BLOCKS BROWSER BACK BUTTON & ESCAPE KEY)
-       ========================================================================= */
-    function setupAntiEscapeLock() {
-      try {
-        history.pushState({ pyaarLocked: true }, '', window.location.href);
-        history.pushState({ pyaarLocked: true }, '', window.location.href);
-        window.addEventListener('popstate', () => {
-          history.pushState({ pyaarLocked: true }, '', window.location.href);
-          playBollywoodBuzzer();
-          showToast('🚨 OYE! Back button disabled by Government of Ishq! 😂🔒');
-        });
-      } catch (e) {}
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          playBollywoodBuzzer();
-          showToast('🚫 Escape key ban hai Madam Ji! Seedha Haan bolo 😂');
-        }
-      });
-    }
-
-    /* =========================================================================
-       CLEAN ARENA & BUTTON REBINDING HELPER
-       ========================================================================= */
-    function prepareCleanRound() {
-      if (state.r3HoldInterval) {
-        clearInterval(state.r3HoldInterval);
-        state.r3HoldInterval = null;
-      }
-      if (state.r4DecayInterval) {
-        clearInterval(state.r4DecayInterval);
-        state.r4DecayInterval = null;
-      }
-
-      const arena = document.getElementById('button-arena');
-      arena.classList.remove('hidden');
-      arena.querySelectorAll('.decoy-sticker').forEach((node) => node.remove());
-
-      document.getElementById('meter-container').classList.add('hidden');
-      document.getElementById('captcha-container').classList.add('hidden');
-
-      // Replace buttons with fresh clones so zero stale listeners ever remain
-      const oldPrimary = document.getElementById('btn-primary');
-      const oldSecondary = document.getElementById('btn-secondary');
-      const btnPrimary = oldPrimary.cloneNode(true);
-      const btnSecondary = oldSecondary.cloneNode(true);
-
-      oldPrimary.parentNode.replaceChild(btnPrimary, oldPrimary);
-      oldSecondary.parentNode.replaceChild(btnSecondary, oldSecondary);
-
-      resetButtonStyle(btnPrimary);
-      resetButtonStyle(btnSecondary);
-
-      return { arena, btnPrimary, btnSecondary };
-    }
-
-    /* =========================================================================
-       4-ROUND HINGLISH COMEDY GAUNTLET LOGIC
-       ========================================================================= */
-    function loadRound(roundNum) {
-      state.round = roundNum;
-      const { arena, btnPrimary, btnSecondary } = prepareCleanRound();
-
-      const levelPill = document.getElementById('level-pill');
-      const titleEl = document.getElementById('prompt-title');
-      const subEl = document.getElementById('prompt-subtitle');
-      const statusEl = document.getElementById('arena-status');
-
-      levelPill.textContent = `LVL ${roundNum}/4`;
-
-      /* -----------------------------------------------------------------------
-         ROUND 1: System Check — Favorite Insaan
-         ----------------------------------------------------------------------- */
-      if (roundNum === 1) {
-        state.r1NoDodges = 0;
-        const dodgeReplies = [
-          'Arre galat button dab gaya! 😜',
-          'Mummy ko bata dunga main! 😭📞',
-          "System Error: 'Nahi' option India mein ban hai! 🚫"
-        ];
-
-        updateStageVisuals({
-          emoji: '🥺',
-          hands: '👉👈',
-          anim: 'anim-bounce',
-          commentary: 'Dil dhak-dhak kar raha hai... sach bolna aaj! 👀💓',
-          badge: 'SYSTEM CHECK',
-          subtag: 'TRUTH_SCAN: ON',
-          bpm: 124,
-          leftOrbit: '✨',
-          rightOrbit: '💓',
-          siren: false
-        });
-
-        titleEl.textContent = 'System Check: Pehle sach batao... am I your favorite insaan on Earth? 👀✨';
-        subEl.textContent = 'Galat button dabaya toh Desi Lie Detector alarm bajega 🚨';
-        btnPrimary.textContent = '100% Haan! 💖';
-        btnPrimary.className = 'arcade-btn relative z-30 bg-cyberMint hover:bg-emerald-300 text-obsidian font-display font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-xl border-2 border-black whitespace-nowrap';
-        btnSecondary.textContent = 'Bilkul nahi 😒';
-        btnSecondary.className = 'arcade-btn relative z-20 bg-raniPink hover:bg-pink-500 text-white font-display font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-xl border-2 border-black whitespace-nowrap';
-        statusEl.textContent = '[TIP]: Soch samajh ke click karna Madam Ji 😜';
-
-        btnPrimary.addEventListener('click', () => {
-          playPopSynth();
-          updateStageVisuals({
-            emoji: '😍',
-            hands: '🙌',
-            anim: 'anim-bounce',
-            commentary: 'Wah! 100% Sach! Agla level unlock ho gaya 🔥',
-            badge: 'VERIFIED ✅',
-            bpm: 138
-          });
-          showToast('✅ Sahi jawab! Loading Level 2...');
-          setTimeout(() => loadRound(2), 420);
-        });
-
-        btnSecondary.addEventListener('click', () => {
-          state.r1NoDodges++;
-          playBoingSynth();
-
-          if (state.r1NoDodges <= 3) {
-            const msg = dodgeReplies[state.r1NoDodges - 1];
-            nudgeButtonSafely(btnSecondary, arena);
-            updateStageVisuals({
-              emoji: '😭',
-              hands: '💔',
-              anim: 'anim-shake',
-              commentary: msg,
-              badge: `DODGE ${state.r1NoDodges}/3`,
-              subtag: 'ERROR_404',
-              bpm: 156,
-              leftOrbit: '💧',
-              rightOrbit: '🚨',
-              siren: true
-            });
-            statusEl.textContent = msg;
+    icons.forEach(icon => {
+      const tile = document.createElement("button");
+      tile.className = "tile";
+      tile.textContent = icon;
+      tile.onclick = () => {
+        if (icon === "💚") {
+          if (captchaStep === 0) {
+            captchaStep = 1;
+            playTone(500, "sine", 0.12);
+            prompt.textContent = "😜 SIKE! Ek baar aur tap karo 💚";
+            renderCaptchaTiles();
           } else {
-            resetButtonStyle(btnSecondary);
-            btnSecondary.textContent = 'Haan baba, tum hi ho 😌';
-            btnSecondary.className = 'arcade-btn relative z-30 bg-marigold hover:bg-amber-400 text-obsidian font-display font-extrabold text-sm px-4 py-3.5 rounded-xl border-2 border-black whitespace-nowrap';
-            updateStageVisuals({
-              emoji: '😜',
-              hands: '✨',
-              anim: 'anim-wobble',
-              commentary: 'Destiny ne khud hi tumhara button auto-correct kar diya 😌',
-              badge: 'AUTO-FIXED',
-              subtag: 'DESTINY.EXE',
-              bpm: 132,
-              siren: false
-            });
-            statusEl.textContent = 'Upar wale ne button theek kar diya! Ab click karo 😌';
-            btnSecondary.onclick = () => {
-              playPopSynth();
-              loadRound(2);
-            };
+            playTone(760, "triangle", 0.16);
+            document.getElementById("captchaPanel").classList.remove("active");
+            startIshqChargeChallenge();
           }
-        });
-        return;
-      }
-
-      /* -----------------------------------------------------------------------
-         ROUND 2: Lie Detector Test — Cute, Funny & Smart
-         ----------------------------------------------------------------------- */
-      if (roundNum === 2) {
-        updateStageVisuals({
-          emoji: '🧐',
-          hands: '🔌',
-          anim: 'anim-wobble',
-          commentary: 'Lie Detector wires connected! Jhooth bola toh siren bajega 🚨',
-          badge: 'LIE DETECTOR',
-          subtag: 'POLYGRAPH_v2',
-          bpm: 142,
-          leftOrbit: '⚡',
-          rightOrbit: '🔍',
-          siren: false
-        });
-
-        titleEl.textContent = 'Lie Detector Test: Hum dono mein zyaada cute, funny, aur smart kaun hai? 😎🔥';
-        subEl.textContent = 'Khabardaar! Ekta Kapoor serial dramatic sound effect ready hai 📺';
-        btnPrimary.textContent = 'Obviously TUM 🏆';
-        btnPrimary.className = 'arcade-btn relative z-30 bg-cyberMint hover:bg-emerald-300 text-obsidian font-display font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-xl border-2 border-black whitespace-nowrap';
-        btnSecondary.textContent = 'Main hoon 💅';
-        btnSecondary.className = 'arcade-btn relative z-20 bg-raniPink hover:bg-pink-500 text-white font-display font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-xl border-2 border-black whitespace-nowrap';
-        statusEl.textContent = '[WARNING]: Polygraph sensitivity set to MAXIMUM 🚨';
-
-        btnPrimary.addEventListener('click', () => {
-          playPopSynth();
-          updateStageVisuals({
-            emoji: '😎',
-            hands: '🏆',
-            anim: 'anim-bounce',
-            commentary: 'Pure facts! Lie Detector bilkul shaant hai 💯',
-            badge: 'TRUTH CONFIRMED',
-            bpm: 135
-          });
-          showToast('🏆 Bilkul sach! Level 3 pe chalte hain...');
-          setTimeout(() => loadRound(3), 420);
-        });
-
-        btnSecondary.addEventListener('click', () => {
-          playBollywoodBuzzer();
-          const winEl = document.getElementById('os-window');
-          winEl.classList.add('anim-shake');
-          setTimeout(() => winEl.classList.remove('anim-shake'), 650);
-
-          updateStageVisuals({
-            emoji: '🤬',
-            hands: '🚨',
-            anim: 'anim-shake',
-            commentary: '🚨 JHOOTH PAKDA GAYA! CHAL JHOOTHI! 🤥 Meter phat gaya 💥',
-            badge: 'LIE DETECTED!',
-            subtag: 'SIREN_ALERT',
-            bpm: 199,
-            leftOrbit: '💥',
-            rightOrbit: '🤥',
-            siren: true
-          });
-
-          btnSecondary.textContent = 'Okay fine, TUM hi ho 👑';
-          btnSecondary.className = 'arcade-btn relative z-30 bg-marigold hover:bg-amber-400 text-obsidian font-display font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl border-2 border-black whitespace-nowrap';
-          btnSecondary.style.transform = 'scale(0.95)';
-          statusEl.textContent = '🚨 JHOOTH PAKDA GAYA! CHAL JHOOTHI! Ab sach dabao 👑';
-
-          btnSecondary.onclick = () => {
-            playPopSynth();
-            loadRound(3);
-          };
-        });
-        return;
-      }
-
-      /* -----------------------------------------------------------------------
-         ROUND 3: Sarkari Stamp Paper Treaty (Hold OR Tap 4x)
-         ----------------------------------------------------------------------- */
-      if (roundNum === 3) {
-        state.r3StampPercent = 0;
-        state.r3Completed = false;
-        state.r3RefuseCount = 0;
-
-        updateStageVisuals({
-          emoji: '📜',
-          hands: '🍟🥟',
-          anim: 'anim-bounce',
-          commentary: 'Kanooni kaagaz tayyar hai! Hold karo ya 4 baar tap karke Mohar lagao 🔏',
-          badge: 'SARKARI TREATY',
-          subtag: 'STAMP_DUTY_PAID',
-          bpm: 148,
-          leftOrbit: '🍟',
-          rightOrbit: '🥟',
-          siren: false
-        });
-
-        titleEl.textContent = 'Sarkari Stamp Paper Treaty: Apne French fries & momos share karogi aur kabhi-kabhi mujhe movie choose karne dogi? 🍟🥟🎬';
-        subEl.textContent = 'Green button ko dabake rakho YA 4 baar tap karke Sarkari Mohar lagao!';
-        btnPrimary.textContent = 'Stamp Lagao (Hold / Tap 4x) 🔏';
-        btnPrimary.className = 'arcade-btn relative z-30 bg-cyberMint hover:bg-emerald-300 text-obsidian font-display font-extrabold text-xs sm:text-sm px-4 py-3.5 rounded-xl border-2 border-black whitespace-nowrap';
-        btnSecondary.textContent = 'Kabhi nahi! 😤';
-        btnSecondary.className = 'arcade-btn relative z-20 bg-raniPink hover:bg-pink-500 text-white font-display font-extrabold text-xs sm:text-sm px-4 py-3.5 rounded-xl border-2 border-black whitespace-nowrap';
-        statusEl.textContent = '[CONTRACT]: Hold button OR tap 4 times to fill 100% Mohar!';
-
-        const meterBox = document.getElementById('meter-container');
-        const meterLabel = document.getElementById('meter-label');
-        const meterVal = document.getElementById('meter-value');
-        const meterFill = document.getElementById('meter-fill');
-
-        meterBox.classList.remove('hidden');
-        meterLabel.textContent = '🔏 SARKARI MOHAR (OFFICIAL STAMP):';
-        meterVal.textContent = '0%';
-        meterFill.style.width = '0%';
-
-        const completeStampTreaty = () => {
-          if (state.r3Completed) return;
-          state.r3Completed = true;
-          if (state.r3HoldInterval) clearInterval(state.r3HoldInterval);
-          playPopSynth();
-          updateStageVisuals({
-            emoji: '🤝',
-            hands: '🍟🥟',
-            anim: 'anim-bounce',
-            commentary: 'Sarkari Mohar lag gayi! Ab fries & momos pe mera bhi haq hai 😎',
-            badge: 'STAMPED ✅',
-            bpm: 160
-          });
-          showToast('🔏 Stamp Paper signed! Unlocking FINAL BOSS...');
-          setTimeout(() => loadRound(4), 480);
-        };
-
-        const addStampProgress = (amount) => {
-          if (state.r3Completed) return;
-          state.r3StampPercent = Math.min(100, state.r3StampPercent + amount);
-          meterVal.textContent = `${Math.round(state.r3StampPercent)}%`;
-          meterFill.style.width = `${state.r3StampPercent}%`;
-          if (state.r3StampPercent >= 100) {
-            completeStampTreaty();
-          }
-        };
-
-        const onPressStart = (e) => {
-          if (e && e.cancelable) e.preventDefault();
-          if (state.r3Completed) return;
-          playStampSynth();
-          // +26% per tap (4 taps = 104% -> instant pass!) AND +10% every 140ms while holding (~1.4s hold)
-          addStampProgress(26);
-          if (state.r3HoldInterval) clearInterval(state.r3HoldInterval);
-          state.r3HoldInterval = setInterval(() => {
-            addStampProgress(10);
-          }, 140);
-        };
-
-        const onPressEnd = () => {
-          if (state.r3HoldInterval) {
-            clearInterval(state.r3HoldInterval);
-            state.r3HoldInterval = null;
-          }
-        };
-
-        btnPrimary.addEventListener('mousedown', onPressStart);
-        btnPrimary.addEventListener('touchstart', onPressStart, { passive: false });
-        btnPrimary.addEventListener('mouseup', onPressEnd);
-        btnPrimary.addEventListener('mouseleave', onPressEnd);
-        btnPrimary.addEventListener('touchend', onPressEnd);
-
-        btnSecondary.addEventListener('click', () => {
-          state.r3RefuseCount++;
-          playBoingSynth();
-          const scale = Math.max(0.55, 1 - state.r3RefuseCount * 0.14);
-          btnSecondary.style.transform = `scale(${scale})`;
-
-          // Spawn harmless floating 🍟🥟 emoji stickers inside arena
-          const snack = document.createElement('span');
-          snack.textContent = state.r3RefuseCount % 2 === 1 ? '🍟' : '🥟';
-          snack.className = 'decoy-sticker mini-orbit absolute text-2xl pointer-events-none';
-          snack.style.left = `${12 + Math.random() * 72}%`;
-          snack.style.top = `${14 + Math.random() * 64}%`;
-          arena.appendChild(snack);
-
-          updateStageVisuals({
-            emoji: '🥺',
-            hands: '🍟',
-            anim: 'anim-shake',
-            commentary: 'Arey kanjoos! Sirf 2-3 fries hi toh maange hain 😭🍟',
-            badge: 'SNACK TAX!',
-            bpm: 165
-          });
-          statusEl.textContent = 'Jo fries & momos share nahi karta usko paap lagta hai 😤🍟';
-        });
-        return;
-      }
-
-      /* -----------------------------------------------------------------------
-         ROUND 4 (FINAL BOSS — 3 MINI-STAGES):
-         Stage 4A: Bhaav-Khao Chase (4 safe-bounded dodges + Nahi 🤡 decoys)
-         Stage 4B: Pyaar Captcha (3x3 ring 💍 grid, shuffles once on 1st tap)
-         Stage 4C: Ishq Power Charge Bar (6 rapid taps to lock in!)
-         ----------------------------------------------------------------------- */
-      if (roundNum === 4) {
-        state.r4Stage = '4A';
-        state.r4YesDodges = 0;
-        state.r4NoDodges = 0;
-        state.r4CaptchaShuffled = false;
-        state.r4ChargePercent = 0;
-
-        const chaseSteps = [
-          {
-            btn: 'Thoda bhaav toh khaane do! 😜',
-            msg: 'Dodge 1/4: Thoda bhaav toh khaane do! 😜',
-            emoji: '😜',
-            bpm: 172
-          },
-          {
-            btn: 'Itni jaldi kya hai Madam Ji? 💃',
-            msg: 'Dodge 2/4: Itni jaldi kya hai Madam Ji? 💃',
-            emoji: '💃',
-            bpm: 184
-          },
-          {
-            btn: 'Pakad ke dikhao! ⚡',
-            msg: 'Dodge 3/4: Pakad ke dikhao! Bahut tez ho 👀⚡',
-            emoji: '⚡',
-            bpm: 196
-          },
-          {
-            btn: 'Last time pakka! 😅',
-            msg: 'Dodge 4/4: Last time pakka! Ab tap karo! 😅🤞',
-            emoji: '😅',
-            bpm: 208
-          }
-        ];
-
-        updateStageVisuals({
-          emoji: '🥺',
-          hands: '👉👈💍',
-          anim: 'anim-bounce',
-          commentary: `Dil 200+ BPM pe hai ${state.recipientName}! Himmat hai toh Haan pakdo 💓`,
-          badge: 'FINAL BOSS 👑',
-          subtag: 'STAGE_4A: CHASE',
-          bpm: 168,
-          leftOrbit: '💍',
-          rightOrbit: '💘',
-          siren: false
-        });
-
-        titleEl.textContent = `FINAL LEVEL: ${state.recipientName}, kya tum meri girlfriend banogi?? 🥺👉👈💍`;
-        subEl.textContent = 'Stage 4A: "Haanji! 💚" ko 4 baar pakad ke dikhao!';
-        btnPrimary.textContent = 'Haanji! 💚';
-        btnPrimary.className = 'arcade-btn relative z-30 bg-cyberMint hover:bg-emerald-300 text-obsidian font-display font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-xl border-2 border-black whitespace-nowrap';
-        btnSecondary.textContent = 'Nahi ❌';
-        btnSecondary.className = 'arcade-btn relative z-20 bg-raniPink hover:bg-pink-500 text-white font-display font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-xl border-2 border-black whitespace-nowrap';
-        statusEl.textContent = '[BOSS FIGHT]: Catch "Haanji! 💚" 4 times inside the arena!';
-
-        // "Nahi ❌" flips upside down & spawns laughing "Nahi 🤡" decoys that poof into 💨
-        btnSecondary.addEventListener('click', () => {
-          state.r4NoDodges++;
-          playBoingSynth();
-          nudgeButtonSafely(btnSecondary, arena);
-          btnSecondary.style.transform += ' rotate(180deg) scale(0.82)';
-
-          updateStageVisuals({
-            emoji: '😱',
-            hands: '🚨',
-            anim: 'anim-shake',
-            commentary: 'NAHI BUTTON ULTA HO GAYA! Galat rasta hai Madam Ji 🚨😭',
-            badge: 'WRONG WAY!',
-            bpm: 215,
-            siren: true
-          });
-          statusEl.textContent = '❌ Nahi button kharab ho chuka hai! Green wala pakdo 💚';
-
-          if (arena.querySelectorAll('.decoy-sticker').length < 4) {
-            const decoy = document.createElement('button');
-            decoy.type = 'button';
-            decoy.textContent = 'Nahi 🤡';
-            decoy.className = 'decoy-sticker arcade-btn absolute z-20 bg-amber-300 text-obsidian font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg border-2 border-black cursor-pointer';
-            decoy.style.left = `${10 + Math.random() * 68}%`;
-            decoy.style.top = `${12 + Math.random() * 66}%`;
-            decoy.addEventListener('click', (e) => {
-              e.stopPropagation();
-              playPopSynth();
-              decoy.textContent = '💨';
-              setTimeout(() => decoy.remove(), 300);
-            });
-            arena.appendChild(decoy);
-          }
-        });
-
-        // Primary "Haanji! 💚" handler across Stage 4A -> 4B -> 4C
-        btnPrimary.addEventListener('click', () => {
-          // STAGE 4A: 4-Dodge Chase
-          if (state.r4Stage === '4A') {
-            if (state.r4YesDodges < chaseSteps.length) {
-              const step = chaseSteps[state.r4YesDodges];
-              state.r4YesDodges++;
-              playBoingSynth();
-              nudgeButtonSafely(btnPrimary, arena);
-              btnPrimary.textContent = step.btn;
-              statusEl.textContent = step.msg;
-              updateStageVisuals({
-                emoji: step.emoji,
-                hands: '💨',
-                anim: 'anim-wobble',
-                commentary: step.msg,
-                badge: `CHASE ${state.r4YesDodges}/4`,
-                bpm: step.bpm,
-                siren: false
-              });
-              return;
-            }
-
-            // Transition to Stage 4B: Inline 3x3 Pyaar Captcha
-            state.r4Stage = '4B';
-            playPopSynth();
-            launchStage4BCaptcha();
-            return;
-          }
-
-          // STAGE 4C: Ishq Power 6-Tap Charge Bar
-          if (state.r4Stage === '4C') {
-            playPopSynth();
-            // 6 taps (~17% each) reaches 100% cleanly even with gentle decay
-            state.r4ChargePercent = Math.min(100, state.r4ChargePercent + 18);
-            renderIshqMeter();
-
-            btnPrimary.style.transform = 'scale(1.08)';
-            setTimeout(() => {
-              if (state.r4Stage === '4C') btnPrimary.style.transform = 'scale(1)';
-            }, 85);
-
-            if (state.r4ChargePercent >= 100) {
-              state.r4Stage = 'DONE';
-              if (state.r4DecayInterval) clearInterval(state.r4DecayInterval);
-              launchGrandFinale();
-            }
-          }
-        });
-      }
-    }
-
-    /* =========================================================================
-       STAGE 4B: INLINE 3x3 AADHAAR / PYAAR SECURITY CAPTCHA
-       ========================================================================= */
-    function launchStage4BCaptcha() {
-      const arena = document.getElementById('button-arena');
-      const captchaBox = document.getElementById('captcha-container');
-      const subEl = document.getElementById('prompt-subtitle');
-      const statusEl = document.getElementById('arena-status');
-
-      arena.classList.add('hidden');
-      captchaBox.classList.remove('hidden');
-      subEl.textContent = 'Stage 4B: Prove karo tum robot nahi ho — Ring 💍 pe tap karo!';
-      statusEl.textContent = '[SECURITY]: Find and tap the Diamond Ring 💍!';
-
-      updateStageVisuals({
-        emoji: '🤖',
-        hands: '💍',
-        anim: 'anim-wobble',
-        commentary: 'Aadhaar / Pyaar Verification: Ring 💍 pe tap karke verify karo!',
-        badge: 'STAGE 4B',
-        subtag: 'PYAAR_CAPTCHA',
-        bpm: 218,
-        siren: false
-      });
-
-      renderCaptchaTiles();
-    }
-
-    function renderCaptchaTiles() {
-      const grid = document.getElementById('captcha-grid');
-      const hintEl = document.getElementById('captcha-hint');
-      const icons = ['💔', '🤡', '🌶️', '🐸', '💍', '💀', '🧅', '🚩', '🌵'];
-
-      for (let i = icons.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [icons[i], icons[j]] = [icons[j], icons[i]];
-      }
-
-      grid.innerHTML = '';
-      icons.forEach((icon) => {
-        const tile = document.createElement('button');
-        tile.type = 'button';
-        tile.textContent = icon;
-        tile.className = 'arcade-btn bg-indigoPanel hover:bg-white/15 border-2 border-cyberMint/50 rounded-xl py-2.5 text-2xl flex items-center justify-center';
-
-        tile.addEventListener('click', () => {
-          if (icon === '💍') {
-            if (!state.r4CaptchaShuffled) {
-              state.r4CaptchaShuffled = true;
-              playBoingSynth();
-              hintEl.textContent = '😜 SIKE! Dobara dhoondo!';
-              updateStageVisuals({
-                emoji: '😜',
-                hands: '💍',
-                anim: 'anim-shake',
-                commentary: '😜 SIKE! Dobara dhoondo! Ring 💍 kahan chhup gayi?',
-                badge: 'SIKE!!',
-                bpm: 224
-              });
-              renderCaptchaTiles();
-            } else {
-              playPopSynth();
-              document.getElementById('captcha-container').classList.add('hidden');
-              launchStage4CCharge();
-            }
-          } else {
-            playBollywoodBuzzer();
-            hintEl.textContent = `❌ Yeh toh ${icon} hai! 💍 dhoondo!`;
-            tile.classList.add('border-raniPink', 'bg-raniPink/25');
-          }
-        });
-
-        grid.appendChild(tile);
-      });
-    }
-
-    /* =========================================================================
-       STAGE 4C: POWER CHARGE BAR (6 RAPID TAPS)
-       ========================================================================= */
-    function launchStage4CCharge() {
-      state.r4Stage = '4C';
-      state.r4ChargePercent = 0;
-
-      const arena = document.getElementById('button-arena');
-      const btnPrimary = document.getElementById('btn-primary');
-      const btnSecondary = document.getElementById('btn-secondary');
-      const meterBox = document.getElementById('meter-container');
-      const meterLabel = document.getElementById('meter-label');
-      const subEl = document.getElementById('prompt-subtitle');
-      const statusEl = document.getElementById('arena-status');
-
-      arena.classList.remove('hidden');
-      arena.querySelectorAll('.decoy-sticker').forEach((n) => n.remove());
-      btnSecondary.classList.add('hidden');
-      resetButtonStyle(btnPrimary);
-
-      btnPrimary.textContent = 'LOCK IT IN! 💘';
-      btnPrimary.className = 'arcade-btn relative z-30 bg-gradient-to-r from-cyberMint to-electricCyan text-obsidian font-display font-extrabold text-base sm:text-lg px-7 py-4 rounded-xl border-2 border-black whitespace-nowrap';
-
-      meterBox.classList.remove('hidden');
-      meterLabel.textContent = '🔥 (6X FAST TAP KARO!):';
-      renderIshqMeter();
-
-      subEl.textContent = 'Stage 4C (FINAL): 6 baar fast tap karke I Love You Boll Do!';
-      statusEl.textContent = '🔥 Tap "LOCK IT IN! 💘" rapidly before the meter drains!';
-
-      updateStageVisuals({
-        emoji: '😍',
-        hands: '💘⚡',
-        anim: 'anim-bounce',
-        commentary: 'BAS LAST STEP! Jaldi-jaldi 6 baar tap karke lock karo!! 🔥',
-        badge: 'STAGE 4C',
-        subtag: 'ISHQ_OVERDRIVE',
-        bpm: 240,
-        leftOrbit: '🔥',
-        rightOrbit: '💖',
-        siren: false
-      });
-
-      if (state.r4DecayInterval) clearInterval(state.r4DecayInterval);
-      state.r4DecayInterval = setInterval(() => {
-        if (state.r4Stage !== '4C') return;
-        if (state.r4ChargePercent > 0) {
-          state.r4ChargePercent = Math.max(0, state.r4ChargePercent - 2);
-          renderIshqMeter();
-        }
-      }, 300);
-    }
-
-    function renderIshqMeter() {
-      document.getElementById('meter-value').textContent = `${Math.round(state.r4ChargePercent)}%`;
-      document.getElementById('meter-fill').style.width = `${state.r4ChargePercent}%`;
-    }
-
-    /* =========================================================================
-       GRAND FINALE — OFFICIAL GIRLFRIEND CERTIFICATE
-       ========================================================================= */
-    function launchGrandFinale() {
-      document.getElementById('game-stage').classList.add('hidden');
-      document.getElementById('finale-stage').classList.remove('hidden');
-
-      document.getElementById('bpm-readout').textContent = 'MAX 💘';
-      document.getElementById('level-pill').textContent = 'WINNER 🏆';
-
-      document.getElementById('finale-subheading').textContent = `${state.recipientName} ne saare levels jeet liye! Mithai baanto! 🍬💃🕺`;
-      document.getElementById('cert-name').textContent = state.recipientName;
-
-      const now = new Date();
-      const timeFormatted = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('cert-time').textContent = `ISSUED AT ${timeFormatted} • NO RETURN POLICY 🔒`;
-
-      fireConfettiBurst();
-      playVictoryMelody();
-    }
-
-    /* =========================================================================
-       WEB AUDIO API SYNTH SOUND EFFECTS (BOING, STAMP, BOLLYWOOD BUZZER, VICTORY)
-       ========================================================================= */
-    let audioCtx = null;
-
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new Ctx();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return audioCtx;
-    }
-
-    function playBoingSynth() {
-      if (state.isMuted) return;
-      try {
-        const ctx = getAudioCtx();
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(180, now);
-        osc.frequency.exponentialRampToValueAtTime(560, now + 0.13);
-        osc.frequency.exponentialRampToValueAtTime(220, now + 0.25);
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.27);
-      } catch (e) {}
-    }
-
-    function playPopSynth() {
-      if (state.isMuted) return;
-      try {
-        const ctx = getAudioCtx();
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(440, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.1);
-      } catch (e) {}
-    }
-
-    function playStampSynth() {
-      if (state.isMuted) return;
-      try {
-        const ctx = getAudioCtx();
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(150, now);
-        osc.frequency.exponentialRampToValueAtTime(65, now + 0.09);
-        gain.gain.setValueAtTime(0.1, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.11);
-      } catch (e) {}
-    }
-
-    function playBollywoodBuzzer() {
-      if (state.isMuted) return;
-      try {
-        const ctx = getAudioCtx();
-        const now = ctx.currentTime;
-        // Dramatic serial "Dun-Dun-Dun!" descending chord hits
-        const notes = [
-          { f: 233.08, t: 0, d: 0.13 },
-          { f: 220.00, t: 0.15, d: 0.13 },
-          { f: 196.00, t: 0.30, d: 0.36 }
-        ];
-        notes.forEach((n) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(n.f, now + n.t);
-          gain.gain.setValueAtTime(0.075, now + n.t);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + n.t);
-          osc.stop(now + n.t + n.d + 0.02);
-        });
-      } catch (e) {}
-    }
-
-    function playVictoryMelody() {
-      if (state.isMuted) return;
-      try {
-        const ctx = getAudioCtx();
-        const melody = [523.25, 659.25, 783.99, 1046.5, 880.0, 1046.5];
-        melody.forEach((freq, i) => {
-          const now = ctx.currentTime + i * 0.11;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.09, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.4);
-        });
-      } catch (e) {}
-    }
-
-    /* =========================================================================
-       CONFETTI CANNON, FLOATING STICKERS & TOAST HELPER
-       ========================================================================= */
-    const confettiCanvas = document.getElementById('confetti-canvas');
-    const cCtx = confettiCanvas.getContext('2d');
-    let confettiPieces = [];
-    let confettiRaf = null;
-
-    function syncCanvasSize() {
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-    }
-
-    function fireConfettiBurst() {
-      const palette = ['#ff2a85', '#ff9933', '#00f5a0', '#00d9f5', '#fde047'];
-      const stickers = ['💖', '🥳', '💍', '🥟', '🍟', '✨', '🎉'];
-      for (let i = 0; i < 110; i++) {
-        confettiPieces.push({
-          x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
-          y: confettiCanvas.height * 0.45,
-          vx: (Math.random() - 0.5) * 14,
-          vy: (Math.random() - 0.85) * 15,
-          size: 7 + Math.random() * 7,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          sticker: Math.random() > 0.55 ? stickers[Math.floor(Math.random() * stickers.length)] : null,
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.16,
-          grav: 0.25 + Math.random() * 0.1,
-          alpha: 1
-        });
-      }
-      if (!confettiRaf) renderConfettiLoop();
-    }
-
-    function renderConfettiLoop() {
-      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      confettiPieces.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += p.grav;
-        p.vx *= 0.99;
-        p.rot += p.vRot;
-        p.alpha -= 0.007;
-
-        cCtx.save();
-        cCtx.globalAlpha = Math.max(0, p.alpha);
-        cCtx.translate(p.x, p.y);
-        cCtx.rotate(p.rot);
-
-        if (p.sticker) {
-          cCtx.font = `${Math.round(p.size * 1.9)}px serif`;
-          cCtx.textAlign = 'center';
-          cCtx.textBaseline = 'middle';
-          cCtx.fillText(p.sticker, 0, 0);
         } else {
-          cCtx.fillStyle = p.color;
-          cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          playTone(190, "sawtooth", 0.14);
+          shakeWindow();
+          showToast("Galat tile Janhavi! Green Heart 💚 dhoondho!");
+          renderCaptchaTiles();
         }
-        cCtx.restore();
-      });
-
-      confettiPieces = confettiPieces.filter((p) => p.alpha > 0 && p.y < confettiCanvas.height + 40);
-      if (confettiPieces.length > 0) {
-        confettiRaf = requestAnimationFrame(renderConfettiLoop);
-      } else {
-        confettiRaf = null;
-      }
-    }
-
-    function startBackgroundFloaters() {
-      const icons = ['💖', '✨', '🥟', '💍', '🔥', '💘', '🥳'];
-      setInterval(() => {
-        const span = document.createElement('span');
-        span.className = 'bg-floater';
-        span.textContent = icons[Math.floor(Math.random() * icons.length)];
-        span.style.left = `${Math.random() * 94}vw`;
-        span.style.fontSize = `${16 + Math.random() * 14}px`;
-        span.style.animationDuration = `${6 + Math.random() * 5}s`;
-        document.body.appendChild(span);
-        setTimeout(() => span.remove(), 11500);
-      }, 1100);
-    }
-
-    function showToast(text) {
-      const box = document.getElementById('toast-box');
-      box.textContent = text;
-      box.classList.remove('opacity-0');
-      clearTimeout(box._t);
-      box._t = setTimeout(() => box.classList.add('opacity-0'), 2300);
-    }
-
-    /* =========================================================================
-       BOOT SEQUENCE
-       ========================================================================= */
-    window.addEventListener('DOMContentLoaded', () => {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const customName = params.get('name');
-        if (customName && customName.trim()) {
-          state.recipientName = customName.trim().slice(0, 28);
-        }
-      } catch (e) {}
-
-      document.getElementById('sound-btn').addEventListener('click', () => {
-        state.isMuted = !state.isMuted;
-        document.getElementById('sound-btn').textContent = state.isMuted ? '🔇 OFF' : '🔊 ON';
-        showToast(state.isMuted ? '🔇 Sound muted' : '🔊 Arcade sounds ON');
-      });
-
-      document.getElementById('more-confetti-btn').addEventListener('click', () => {
-        fireConfettiBurst();
-        playVictoryMelody();
-      });
-
-      setupAntiEscapeLock();
-      syncCanvasSize();
-      window.addEventListener('resize', syncCanvasSize);
-      startBackgroundFloaters();
-      loadRound(1);
+      };
+      grid.appendChild(tile);
     });
-  </script>
+  }
+
+  // Round 4 Stage 3: Rapid-Tap Ishq Meter
+  function startIshqChargeChallenge() {
+    const panel = document.getElementById("chargePanel");
+    const fill = document.getElementById("ishqFill");
+    const tapBtn = document.getElementById("ishqTapBtn");
+    panel.classList.add("active");
+    ishqProgress = 15;
+    fill.style.width = ishqProgress + "%";
+    setMood("FINAL STAGE: CHARGE ISHQ!", "🔥", "💓⚡", 172, ["🔥", "💘"]);
+
+    clearInterval(ishqDrainTimer);
+    ishqDrainTimer = setInterval(() => {
+      if (ishqProgress > 5 && ishqProgress < 100) {
+        ishqProgress = Math.max(5, ishqProgress - 2.5);
+        fill.style.width = ishqProgress + "%";
+      }
+    }, 180);
+
+    tapBtn.onclick = () => {
+      ishqProgress = Math.min(100, ishqProgress + 16);
+      fill.style.width = ishqProgress + "%";
+      bpmVal.textContent = Math.round(140 + ishqProgress * 0.6);
+      playTone(400 + ishqProgress * 5, "triangle", 0.1);
+      spawnParticle(stickerStage, "💘");
+
+      if (ishqProgress >= 100) {
+        clearInterval(ishqDrainTimer);
+        triggerGrandFinale();
+      }
+    };
+  }
+
+  function triggerGrandFinale() {
+    playVictoryFanfare();
+    document.getElementById("gameScreen").style.display = "none";
+    const finale = document.getElementById("finaleScreen");
+    finale.classList.add("active");
+    statusText.textContent = "STATUS: COUPLE LOCKED 💖";
+    bpmVal.textContent = "200+";
+
+    const celebrationEmojis = ["🎉", "🥳", "💘", "🌹", "💍", "✨", "🍫"];
+    setInterval(() => {
+      spawnParticle(document.getElementById("finaleStage"), celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)]);
+    }, 320);
+  }
+
+  // Boot Round 1
+  loadRound(1);
+</script>
 </body>
 </html>
